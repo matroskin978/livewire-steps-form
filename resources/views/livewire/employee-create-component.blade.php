@@ -23,7 +23,7 @@
 
                     <form wire:submit="save">
 
-                        <div @if(!$steps[1]) class="d-none" @endif>
+                        <div @if($step != 1) class="d-none" @endif>
                             <h3>General</h3>
 
                             <div class="mb-3">
@@ -59,7 +59,7 @@
                             <button type="button" class="btn btn-secondary" wire:click="goToStep(2)">Next</button>
                         </div>
 
-                        <div @if(!$steps[2]) class="d-none" @endif>
+                        <div @if($step != 2) class="d-none" @endif>
                             <h3>Address</h3>
 
                             <div class="mb-3">
@@ -106,7 +106,7 @@
                             <button type="button" class="btn btn-secondary" wire:click="goToStep(3)">Next</button>
                         </div>
 
-                        <div @if(!$steps[3]) class="d-none" @endif>
+                        <div @if($step != 3) class="d-none" @endif>
                             <h3>Additional</h3>
 
                             <div class="mb-3">

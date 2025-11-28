@@ -19,36 +19,42 @@ class EmployeeCreateComponent extends Component
     public $email;
     public $salary;
 
-    public $steps = [
-        1 => true,
-        2 => false,
-        3 => false,
+    public $step = 1;
+
+    protected $rules = [
+        1 => [
+            'name' => 'required|max:255',
+            'lastname' => 'required|max:255',
+            'dob' => 'required|max:255',
+        ],
+        2 => [
+            'country' => 'required|max:255',
+            'city' => 'required|max:255',
+            'state' => 'required|max:255',
+            'zip' => 'required|max:255',
+        ],
+        3 => [
+            'phone' => 'required|max:255',
+            'email' => 'required|max:255',
+            'salary' => 'required|max:255',
+        ]
     ];
 
     public function goToStep($step)
     {
-        if (isset($this->steps[$step])) {
-            $this->steps = array_map(fn() => false, $this->steps);
-            $this->steps[$step] = true;
+        if (in_array($step, [1, 2, 3])) {
+            if ($this->step < $step) {
+                $this->validate($this->rules[$this->step]);
+            }
+            $this->step = $step;
         }
     }
 
     public function save()
     {
-        $valadated = $this->validate([
-            'name' => 'required|max:255',
-            'lastname' => 'required|max:255',
-            'dob' => 'required|max:255',
-            'country' => 'required|max:255',
-            'city' => 'required|max:255',
-            'state' => 'required|max:255',
-            'zip' => 'required|max:255',
-            'phone' => 'required|max:255',
-            'email' => 'required|max:255',
-            'salary' => 'required|max:255',
-        ]);
+        $validated = $this->validate(array_merge(...array_values($this->rules)));
 
-        Employee::create($valadated);
+        Employee::create($validated);
         $this->js('alert("Employee Created Successfully");');
         $this->reset();
         $this->dispatch('close-employee-modal');
